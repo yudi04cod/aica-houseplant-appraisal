@@ -42,6 +42,10 @@ def validate() -> None:
     for phrase in ("Strengths:", "Development areas:", "I remain"):
         if phrase not in TEXT:
             raise SystemExit(f"appraisal must contain: {phrase}")
+    if not TEXT.isascii():
+        raise SystemExit("entry must be plain ASCII for byte-stable output")
+    if not TEXT.endswith("alive."):
+        raise SystemExit("appraisal must close with the plant still alive")
 
 
 def main() -> int:
