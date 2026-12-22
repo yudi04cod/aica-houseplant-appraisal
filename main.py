@@ -31,6 +31,18 @@ def validate() -> None:
         if word not in TEXT.lower():
             raise SystemExit(f"appraisal must mention {word}")
 
+    # Appraisal format guards: a numeric rating up front, named
+    # strengths and development areas, and the plant signing off in
+    # first person -- the joke dies if any leg is edited away.
+    if not TEXT.startswith("Rating: "):
+        raise SystemExit("appraisal must open with a rating")
+    rating = TEXT.split(".", 1)[0].removeprefix("Rating: ").strip()
+    if rating.count("/") != 1 or not rating.replace("/", "").isdigit():
+        raise SystemExit(f"rating must look like N/M, got: {rating}")
+    for phrase in ("Strengths:", "Development areas:", "I remain"):
+        if phrase not in TEXT:
+            raise SystemExit(f"appraisal must contain: {phrase}")
+
 
 def main() -> int:
     validate()
